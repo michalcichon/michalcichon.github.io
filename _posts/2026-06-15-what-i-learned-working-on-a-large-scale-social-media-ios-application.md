@@ -42,6 +42,8 @@ Don’t get me wrong. I enjoy working with code, but I strongly believe that a f
 
 This was still before the pandemic, and we had quarterly gatherings at headquarters (or sometimes elsewhere) to discuss Objectives and Key Results and simply spend time together. Each of these OKR sessions gave me a lot of energy and motivation to work more passionately on features and bug investigations. I also wrote about one of these offsites on my blog: [PED offsite in Istanbul]({{site.url}}/events/2025/05/28/ped-offsite-in-istanbul.html).
 
+![The team gathered in a city square during an offsite]({{site.url}}/assets/2026-06-15/work-can-be-fun.webp)
+
 ## Visibility While Working From Home
 
 When you work in an office, it’s easier to show your presence. When the only face-to-face interaction is over Google Meet (with many meetings during the day, while most communication happens on Slack), you need to consciously stay visible.
