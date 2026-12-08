@@ -15,27 +15,64 @@ sitemap: false
   </p>
 </section>
 <script>
-  // Tiny ASCII scene: a wanderer paces back and forth, looking for the page.
+  // ASCII "digital rain" that keeps lighting up a block-letter 404.
   (function () {
     var el = document.getElementById('lost-art');
-    var W = 26, x = 0, dir = 1, t = 0;
+    var W = 40, H = 13, TOP = 4, TTL = 90;
+    var G = '01#$%&*+=<>/\\';
+    var D = {
+      '4': ['X...X', 'X...X', 'XXXXX', '....X', '....X'],
+      '0': ['XXXXX', 'X...X', 'X...X', 'X...X', 'XXXXX']
+    };
+    // Build the 404 mask: each pixel is 2 chars wide to look square in monospace.
+    var mask = [], r, x;
+    for (r = 0; r < H; r++) mask.push(new Array(W).fill(false));
+    '404'.split('').forEach(function (ch, n) {
+      D[ch].forEach(function (row, ry) {
+        row.split('').forEach(function (c, rx) {
+          if (c === 'X') mask[TOP + ry][3 + n * 12 + rx * 2] = mask[TOP + ry][3 + n * 12 + rx * 2 + 1] = true;
+        });
+      });
+    });
+    var lit = mask.map(function (row) { return row.map(function () { return 0; }); });
+    var cols = [];
+    function spawn(c) {
+      c.head = -Math.random() * H * 1.5;
+      c.speed = 0.35 + Math.random() * 0.6;
+      c.len = 4 + Math.floor(Math.random() * 5);
+    }
+    for (x = 0; x < W; x++) { cols.push({}); spawn(cols[x]); cols[x].head = Math.random() * H; }
+    function rnd() { return G.charAt(Math.floor(Math.random() * G.length)); }
     function frame() {
-      var legs = t % 2 ? '/ \\' : '| |';
-      var q = ['?', ' ', '?', ' '][t % 4];
-      var pad = ' '.repeat(x);
-      el.textContent =
-        pad + (dir > 0 ? ' ' : '') + q + '\n' +
-        pad + ' o\n' +
-        pad + '/|\\\n' +
-        pad + legs + '\n' +
-        '_'.repeat(W + 3);
+      var out = [], y, d, line, c;
+      for (y = 0; y < H; y++) {
+        line = '';
+        for (x = 0; x < W; x++) {
+          c = ' ';
+          d = Math.floor(cols[x].head) - y;
+          if (d >= 0 && d < cols[x].len) {
+            c = d < 3 ? rnd() : (d < 5 ? ':' : '.');
+            if (d === 0 && mask[y][x]) lit[y][x] = TTL;
+          }
+          if (lit[y][x] > 0) c = '\u2588';
+          line += c;
+        }
+        out.push(line);
+      }
+      for (y = 0; y < H; y++) for (x = 0; x < W; x++) if (lit[y][x] > 0) lit[y][x]--;
+      cols.forEach(function (col) {
+        col.head += col.speed;
+        if (col.head - col.len > H) spawn(col);
+      });
+      el.textContent = out.join('\n');
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      lit = mask.map(function (row) { return row.map(function (v) { return v ? 1 : 0; }); });
+      cols.forEach(function (col) { col.head = -99; col.len = 0; });
+      frame();
+      return;
     }
     frame();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setInterval(function () {
-      t++; x += dir;
-      if (x >= W || x <= 0) dir = -dir;
-      frame();
-    }, 220);
+    setInterval(frame, 70);
   })();
 </script>
