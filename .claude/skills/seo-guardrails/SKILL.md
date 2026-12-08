@@ -33,6 +33,13 @@ These come from the SEOJuice audit of the site (`docs/public-report-*.pdf`). Che
 - Generated or demo `.html` files under `assets/` are blocked in `robots.txt` (`Disallow: /assets/*.html$`). They lack H1, canonical, description and ARIA basics, so don't remove that rule and don't put real pages there.
 - New real pages belong in the Jekyll layouts so they inherit canonical, OG and Twitter tags.
 
+## Renaming or moving URLs
+- If a page or post that already exists on `master` changes its URL (file rename, changed `date:` or `categories:`, new `permalink:`), keep the old URL alive with `redirect_from:` in the front matter. Use the old path, e.g. `/software-development/2024/12/08/old-slug.html`.
+- The old URL is the one on `master`; check with `git ls-tree master` or `git show master:<path>`. Posts are served at `/:categories/:year/:month/:day/:slug.html`, so don't derive it from the file name alone.
+- `jekyll-redirect-from` is already enabled. It emits a client-side `meta refresh` + canonical (not a 301), which is fine for GitHub Pages.
+- Posts that never reached `master` don't need a redirect.
+- Check that `_site/<old path>` contains the `meta refresh` after building.
+
 ## Other
 - Use `relative_url` for internal links in templates.
 - After adding tags, run `python scripts/generate_tags.py`; after CSS/JS edits, run `sh scripts/reduce.sh`.
