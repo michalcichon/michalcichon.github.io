@@ -1495,3 +1495,9 @@ html[data-theme="dark"] [data-tag="tools"] { --tag-bg: #4d1f1f; --tag-fg: #fecac
 @media (prefers-reduced-motion: reduce){ #main-space .post-share a{ transition:none; } }
 
 .post-content img:not(.article-hero img) { cursor: zoom-in; }
+
+/* 404 page */
+.lost { text-align: center; padding: 2rem 0; }
+.lost h1 { margin-bottom: 1.5rem; }
+.lost__art { display: inline-block; text-align: left; font: min(1rem, 3.4vw)/1.15 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0 0 1.5rem; max-width: 100%; overflow: hidden; }
+.lost p { margin: .5rem 0; text-align: center; }
